@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:kimit_netflix256/logic/now_playing_bloc/cubit.dart';
 import 'package:kimit_netflix256/logic/now_playing_bloc/state.dart';
+import 'package:kimit_netflix256/presentation/screens/details_screen.dart';
 import 'package:lottie/lottie.dart';
 
 class NowPlayingWidget extends StatelessWidget {
@@ -21,9 +22,16 @@ class NowPlayingWidget extends StatelessWidget {
                 height: 370,
                 child: ListView.builder(
                   scrollDirection: Axis.horizontal,
-                  itemCount: 10,
+                  itemCount: state.movieModel.results!.length,
                   itemBuilder: (context, index) {
-                    return Image.network("https://image.tmdb.org/t/p/w500${state.movieModel.results![index].posterPath!}");
+                    return InkWell(
+                        onTap: (){
+                          Navigator.push(context, MaterialPageRoute(builder: (context)=>DetailsScreen(
+                            movieModel:state.movieModel.results![index],
+
+                          )));
+                        },
+                        child: Image.network("https://image.tmdb.org/t/p/w500${state.movieModel.results![index].posterPath!}"));
                   },
 
                 ),

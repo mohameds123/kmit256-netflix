@@ -4,6 +4,8 @@ import 'package:kimit_netflix256/logic/pupolar_bloc/cubit.dart';
 import 'package:kimit_netflix256/logic/pupolar_bloc/state.dart';
 import 'package:lottie/lottie.dart';
 
+import '../screens/details_screen.dart';
+
 class PopularWidget extends StatelessWidget {
   const PopularWidget({super.key});
 
@@ -21,7 +23,15 @@ class PopularWidget extends StatelessWidget {
               itemBuilder: (context, index) {
                 return Padding(
                   padding: const EdgeInsets.only(right: 6.0),
-                  child: Image.network("https://image.tmdb.org/t/p/w500${state.movieModel.results![index].posterPath!}"),
+                  child: InkWell(
+                    onTap: (){
+                      Navigator.push(context, MaterialPageRoute(builder: (context)=>DetailsScreen(
+                        movieModel:state.movieModel.results![index],
+
+                      )));
+
+                    },
+                      child: Image.network("https://image.tmdb.org/t/p/w500${state.movieModel.results![index].posterPath!}")),
                 );
               },
             ),
